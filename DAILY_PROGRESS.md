@@ -43,3 +43,22 @@
 ### Next Focus
 
 Start with milestone 1: handle invalid tuition input without crashing, while keeping the current example simple.
+
+## 2026-11-29 — Ubuntu Development Environment Setup
+
+### Environment setup and verification
+
+- Checked the development laptop: Dell Latitude 5420 running Ubuntu 26.04.1 LTS (64-bit).
+- Verified Visual Studio Code 1.148.0 with `code --version`.
+- Verified Git 2.53.0 with `git --version`.
+- Verified GitHub CLI 2.46.0 with `gh --version`.
+- Checked GitHub CLI authentication without displaying credentials; the saved sign-in is invalid and must be refreshed before authenticated `gh` operations.
+- Verified OpenJDK 21.0.13.1 with `java -version`.
+- Installed and verified the Clojure CLI 1.12.7.1681 with `clojure --version` and `clj --version`.
+- Installed and verified the Calva VS Code extension, version 2.0.613, in the extension inventory.
+- Kept the existing `clojure-practice` project and its source/configuration files.
+- Checked the configured GitHub remote for `sandeshkhatribct35/clojure-practice`.
+- Started a Clojure REPL and evaluated `(+ 1 2)`, which returned `3`.
+- Ran the existing `core.clj` file through the Clojure CLI with sample name and fee input; the file completed its output and input prompts.
+
+This entry records environment setup and verification only; no new Clojure learning topics are claimed for this date.
