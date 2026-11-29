@@ -59,16 +59,19 @@ REPL means **Read-Eval-Print Loop**. It reads a form, evaluates it, prints the r
 
 These are broad tendencies, not strict limits: each language supports more than one programming style.
 
-## 5. Technologies and Tools
+## 5. Technologies and Versions
 
-- **Clojure** — the language used for the exercises.
-- **Java / OpenJDK** — provides the JVM that runs Clojure.
-- **Clojure CLI** — starts a REPL, runs Clojure forms and resolves dependencies described by `deps.edn`.
-- **`deps.edn`** — the Clojure CLI project configuration; this project currently adds `src` to the source paths.
-- **Visual Studio Code** — the editor used for the project.
-- **Calva** — the VS Code extension for Clojure editing and REPL-driven development.
-- **Git and GitHub** — version control and remote repository hosting.
-- **Ubuntu Linux** — the development operating system.
+Versions below were checked on Ubuntu on 2026-11-29:
+
+- **Ubuntu Linux:** 26.04.1 LTS (64-bit), running on a Dell Latitude 5420.
+- **OpenJDK:** 21.0.13.1; provides the JVM that runs Clojure.
+- **Clojure CLI:** 1.12.7.1681; starts a REPL, runs Clojure forms, and resolves dependencies.
+- **`rlwrap`:** 0.47; adds command-line editing support used by `clj`.
+- **Visual Studio Code:** 1.148.0.
+- **Calva:** 2.0.613; the VS Code extension for Clojure editing and REPL-driven development.
+- **Git:** 2.53.0.
+- **GitHub CLI:** 2.46.0. The current `gh auth status` check reports invalid saved authentication; authenticate again before relying on authenticated `gh` operations.
+- **`deps.edn`:** the Clojure CLI project configuration. This project currently adds `src` to the source paths and declares no application dependencies.
 
 ## 6. Learning Journey
 
@@ -88,19 +91,47 @@ The following topics are represented by working forms or exercises in `src/cloju
 
 This list describes what appears in the repository; it does not imply mastery. The input example does not yet validate blank or non-numeric input.
 
-## 8. Development Environment Setup
+## 8. Installation Requirements and Setup
 
-Environment versions below were checked on **2026-11-29**:
+### Installation requirements
 
-- **Laptop and operating system:** Dell Latitude 5420 running Ubuntu 26.04.1 LTS (64-bit).
-- **Visual Studio Code:** 1.148.0 (`code --version`).
-- **Git:** 2.53.0 (`git --version`).
-- **GitHub CLI:** 2.46.0 (`gh --version`). The current `gh auth status` check reports that its saved sign-in is invalid, so re-authentication is needed before authenticated GitHub CLI operations.
-- **OpenJDK:** 21.0.13.1 (`java -version`).
-- **Clojure CLI:** 1.12.7.1681 (`clojure --version` and `clj --version`).
-- **Calva:** 2.0.613, verified in the VS Code extension inventory.
+- Ubuntu or another supported Linux distribution.
+- OpenJDK 21 or another Java version supported by the project. Clojure must be able to find `java` on `PATH` or through `JAVA_HOME`.
+- The Clojure CLI. The official Linux installer also requires Bash, `curl`, and `rlwrap`.
+- Git for version control.
+- VS Code and Calva for the editor-based REPL workflow; these are optional if using the terminal only.
 
-The existing Clojure project was retained. A terminal REPL was checked by evaluating `(+ 1 2)` and receiving `3`. The project source was also executed from its directory with sample input; it printed the practice results and completed its name and fee prompts.
+### Ubuntu setup used for this project
+
+The environment was set up on 2026-11-29. The following commands describe the installation path used for the system packages and official Clojure CLI installer:
+
+```bash
+sudo apt update
+sudo apt install openjdk-21-jdk rlwrap
+curl -fL https://github.com/clojure/brew-install/releases/latest/download/linux-install.sh -o /tmp/clojure-linux-install.sh
+chmod +x /tmp/clojure-linux-install.sh
+cd /tmp
+sudo ./clojure-linux-install.sh
+```
+
+The installer was downloaded and inspected before execution. It verifies the Clojure tools archive with a SHA-256 checksum and installs the CLI under `/usr/local`. `JAVA_HOME` is configured in `~/.bashrc` as `/usr/lib/jvm/java-21-openjdk-amd64`; check it in a new terminal with `echo "$JAVA_HOME"`.
+
+Verify the main tools with:
+
+```bash
+java -version
+echo "$JAVA_HOME"
+rlwrap --version
+clojure --version
+clj --version
+git --version
+gh --version
+code --version
+```
+
+Calva is installed from the VS Code Marketplace using extension ID `betterthantomorrow.calva`. Its installed version can be checked in VS Code's Extensions view or with `code --list-extensions --show-versions`.
+
+The existing Clojure project was retained while its workflow moved from Windows to Ubuntu. A terminal REPL was checked by evaluating `(+ 1 2)` and receiving `3`. The project source was executed from its directory with sample input; it completed its name and fee prompts and reported an updated fee of NPR 3500 for an input fee of NPR 3000. The Clojure CLI resolved the Clojure runtime artifacts into the local Maven cache; `deps.edn` itself does not declare application libraries.
 
 The Git remote is configured for [`sandeshkhatribct35/clojure-practice`](https://github.com/sandeshkhatribct35/clojure-practice). A normal collaboration workflow is to create a branch, make a focused change, review the diff, commit it, push the branch, and open a pull request. For example:
 
@@ -113,7 +144,9 @@ git commit -m "docs: improve Clojure project guide"
 git push -u origin docs/update-clojure-guide
 ```
 
-The current GitHub CLI authentication needs to be repaired before using authenticated `gh` operations.
+GitHub CLI authentication was reported as successfully verified during setup, but the latest read-only `gh auth status` check reports the saved sign-in as invalid. Re-check authentication before using authenticated `gh` operations.
+
+Detailed setup milestones, challenges, and verification notes are in [the November 29 development log](DEVELOPMENT_LOG_2026-11-29.md).
 
 ## 9. How to Run the Project
 

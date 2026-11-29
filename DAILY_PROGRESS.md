@@ -46,19 +46,10 @@ Start with milestone 1: handle invalid tuition input without crashing, while kee
 
 ## 2026-11-29 — Ubuntu Development Environment Setup
 
-### Environment setup and verification
+Migrated the existing project workflow from Windows to Ubuntu on a Dell Latitude 5420 while retaining the project source and configuration. Installed and verified the development tools recorded in the [README](README.md#5-technologies-and-versions), including OpenJDK, `rlwrap`, the Clojure CLI, VS Code, Calva, Git, and GitHub CLI. Configured `JAVA_HOME` in `~/.bashrc`.
 
-- Checked the development laptop: Dell Latitude 5420 running Ubuntu 26.04.1 LTS (64-bit).
-- Verified Visual Studio Code 1.148.0 with `code --version`.
-- Verified Git 2.53.0 with `git --version`.
-- Verified GitHub CLI 2.46.0 with `gh --version`.
-- Checked GitHub CLI authentication without displaying credentials; the saved sign-in is invalid and must be refreshed before authenticated `gh` operations.
-- Verified OpenJDK 21.0.13.1 with `java -version`.
-- Installed and verified the Clojure CLI 1.12.7.1681 with `clojure --version` and `clj --version`.
-- Installed and verified the Calva VS Code extension, version 2.0.613, in the extension inventory.
-- Kept the existing `clojure-practice` project and its source/configuration files.
-- Checked the configured GitHub remote for `sandeshkhatribct35/clojure-practice`.
-- Started a Clojure REPL and evaluated `(+ 1 2)`, which returned `3`.
-- Ran the existing `core.clj` file through the Clojure CLI with sample name and fee input; the file completed its output and input prompts.
+Started a terminal REPL and evaluated `(+ 1 2)`, which returned `3`. Ran `core.clj` through the Clojure CLI with sample input, verified `read-line`, and confirmed an input fee of NPR 3000 produced an updated fee of NPR 3500. Clojure runtime artifacts were resolved into the local Maven cache; `deps.edn` continues to contain only the source path.
+
+The current `gh auth status` check reports the saved sign-in as invalid, despite authentication having been reported as verified during setup. Re-check before authenticated GitHub CLI operations. The detailed setup sequence, challenges, and lessons are in [DEVELOPMENT_LOG_2026-11-29.md](DEVELOPMENT_LOG_2026-11-29.md).
 
 This entry records environment setup and verification only; no new Clojure learning topics are claimed for this date.
