@@ -1,6 +1,6 @@
 # Clojure Internship Practice
 
-A personal learning repository for understanding Clojure and functional programming, and for preparing for an internship technical assessment. The repository currently uses one Clojure source file for examples and exercises.
+A personal learning repository for understanding Clojure and functional programming, and for preparing for an internship technical assessment. The repository currently uses one Clojure source file for examples and exercises...
 
 ## 1. Project Overview
 
